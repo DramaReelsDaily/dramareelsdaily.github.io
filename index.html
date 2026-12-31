@@ -5,72 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Drama Reels Daily — Ops Board</title>
 <meta name="description" content="Drama Reels Daily operations board: channel stats, warm-up progress, clip pipeline and publishing schedule.">
-<style>
-  :root { --black:#0F0F0F; --panel:#161616; --line:#2a2a2a; --gold:#D4AF37; --white:#fff; --muted:#b8b8b8; --dim:#777; --green:#3fb96b; --amber:#e0a63c; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--black); color:var(--white); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif; }
-  .wrap { max-width:1080px; margin:0 auto; padding:28px 24px 48px; }
-  header { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:8px; }
-  header img { width:64px; height:64px; }
-  header h1 { margin:0; font-size:26px; letter-spacing:.02em; }
-  header .sub { color:var(--gold); font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
-  .spacer { flex:1; }
-  .pill { border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:13px; color:var(--muted); }
-  .pill b { color:var(--gold); font-weight:600; }
-  .sync { color:var(--dim); font-size:12px; text-align:right; margin:0 0 20px; }
-  h2 { font-size:15px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:28px 0 12px; }
-  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
-  .kpi .label { color:var(--muted); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
-  .kpi .num { font-size:36px; font-weight:700; margin:8px 0 4px; }
-  .kpi .num small { font-size:16px; color:var(--muted); font-weight:400; }
-  .kpi .foot { color:var(--dim); font-size:12px; }
-  .kpi svg { display:block; margin-top:10px; }
-  .grid { display:grid; grid-template-columns:2fr 1fr; gap:14px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
-  .card h3 { margin:0 0 4px; font-size:16px; }
-  .card .note { color:var(--dim); font-size:12px; margin:0 0 12px; }
-  .bar-row { display:flex; align-items:center; gap:10px; margin:10px 0; font-size:14px; }
-  .bar-row .m { width:34px; color:var(--muted); }
-  .bar { flex:1; height:8px; background:#222; border-radius:4px; overflow:hidden; }
-  .bar i { display:block; height:100%; background:var(--gold); }
-  .bar-row .v { width:64px; text-align:right; color:var(--muted); font-size:12px; }
-  .clip { display:flex; justify-content:space-between; gap:8px; padding:9px 0; border-top:1px solid var(--line); font-size:14px; }
-  .clip:first-of-type { border-top:0; }
-  .ok { color:var(--green); } .wait { color:var(--amber); }
-  table { width:100%; border-collapse:collapse; font-size:14px; }
-  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); }
-  th { color:var(--muted); font-size:12px; letter-spacing:.06em; text-transform:uppercase; }
-  .tag { display:inline-block; border-radius:999px; padding:3px 10px; font-size:12px; border:1px solid var(--line); color:var(--muted); }
-  .tag.gold { color:var(--gold); border-color:var(--gold); }
-  .days { display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
-  .day { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px; font-size:13px; }
-  .day b { display:block; font-size:14px; margin-bottom:4px; }
-  .day span { color:var(--muted); line-height:1.5; }
-  .day.hot { border-color:var(--gold); }
-  .channels { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-  .ch { display:block; border:1px solid var(--line); border-radius:10px; padding:14px; color:var(--white); text-decoration:none; background:var(--panel); font-size:14px; }
-  .ch:hover { border-color:var(--gold); }
-  .ch small { display:block; color:var(--gold); font-size:12px; margin-bottom:4px; }
-  .plat { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; font-size:14px; }
-  .plat summary { list-style:none; cursor:pointer; }
-  .plat summary::-webkit-details-marker { display:none; }
-  .plat summary b { font-size:16px; }
-  .plat summary .sub { color:var(--muted); font-size:13px; margin-top:4px; line-height:1.5; }
-  .plat summary .hint { color:var(--dim); font-size:12px; margin-top:8px; }
-  .plat table { margin-top:12px; }
-  .plat .note { color:var(--dim); font-size:12px; margin:12px 0 0; line-height:1.6; }
-  .login { max-width:420px; margin:0 auto; text-align:center; }
-  .login input { width:100%; background:#0a0a0a; border:1px solid var(--line); border-radius:8px; color:var(--white); padding:12px; margin:6px 0; font-size:15px; }
-  .login button { width:100%; background:var(--gold); color:#111; border:0; border-radius:8px; padding:12px; font-size:15px; font-weight:700; cursor:pointer; margin-top:8px; }
-  .login .err { color:#e5484d; font-size:13px; min-height:18px; margin-top:8px; }
-  .warn { border:1px solid var(--amber); border-radius:10px; padding:12px 14px; font-size:13px; line-height:1.6; color:#f0c98a; margin-bottom:14px; }
-  .warn b { color:var(--amber); }
-  .logout { background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:8px 14px; cursor:pointer; font-size:13px; }
-  a.code { color:var(--gold); text-decoration:none; }
-  footer { margin-top:40px; color:var(--dim); font-size:12px; text-align:center; }
-  @media (max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} .grid{grid-template-columns:1fr;} .days{grid-template-columns:repeat(2,1fr);} .channels{grid-template-columns:repeat(2,1fr);} }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
@@ -81,6 +16,7 @@
     <span class="pill">暖機 <b>Day 1 / 3</b></span>
     <span class="pill">首發 <b>2027-01-03</b></span>
   </header>
+  <nav class="topnav"><a href="index.html" class="active">首頁</a><a href="youtube.html">YouTube</a><a href="facebook.html">Facebook</a><a href="tiktok.html">TikTok</a><a href="instagram.html">Instagram</a></nav>
   <p class="sync">數據來源：YouTube Data API（每小時同步）· 最後同步 2026-12-31 16:15 HKT · 暖機數據由團隊手動記錄</p>
 
   <div class="kpis">
@@ -133,49 +69,6 @@
     </table>
   </div>
 
-  <h2>YouTube 影片表現</h2>
-  <div class="card" style="padding:6px 18px;">
-    <table>
-      <tr><th>市場</th><th>劇名</th><th>剪輯</th><th>狀態</th><th>觀看</th><th>完播率</th><th>互動率</th></tr>
-      <tr><td>JP</td><td>部屋を奪われ、私は人生を取り戻した</td><td>clip-01</td><td><span class="tag gold">待發佈 01/03 18:00</span></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>JP</td><td>部屋を奪われ、私は人生を取り戻した</td><td>clip-02</td><td><span class="tag">待排期</span></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>JP</td><td>部屋を奪われ、私は人生を取り戻した</td><td>clip-03</td><td><span class="tag">待排期</span></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>KR</td><td>재벌이 애지중지 키운 정부? 여신의 귀환！</td><td>clip-01</td><td><span class="tag gold">待發佈</span></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>KR</td><td>재벌이 애지중지 키운 정부? 여신의 귀환！</td><td>clip-02</td><td><span class="tag">待排期</span></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>BR</td><td>A Noiva Inesperada do Chefão da Máfia</td><td>clip-01</td><td><span class="tag gold">待發佈</span></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>BR</td><td>A Noiva Inesperada do Chefão da Máfia</td><td>clip-02</td><td><span class="tag">待排期</span></td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><td>BR</td><td>A Noiva Inesperada do Chefão da Máfia</td><td>clip-03</td><td><span class="tag">待排期</span></td><td>—</td><td>—</td><td>—</td></tr>
-    </table>
-    <p class="note" style="margin:12px 0 6px;">Day 7 門檻：完播率 ≥ 20% 且互動率 ≥ 3% 先放大。完播／互動數據來自 YouTube Studio，現時需手動填寫。</p>
-  </div>
-
-  <h2>TikTok 影片表現</h2>
-  <div class="card" style="padding:6px 18px;">
-    <table>
-      <tr><th>市場</th><th>劇名</th><th>剪輯</th><th>狀態</th><th>播放</th><th>完播率</th><th>互動率</th><th>分享</th></tr>
-      <tr><td colspan="8" style="color:var(--dim);">暫無數據 — TikTok 待 VMOS 開號</td></tr>
-    </table>
-    <p class="note" style="margin:12px 0 6px;">Day 7 門檻（建議，待確認）：完播率 ≥ 25% 且互動率 ≥ 4% 先放大。TikTok 快滑 feed，完播要求高過 YouTube；分享係最關鍵嘅推流信號。數據來自 TikTok Studio，現時需手動填寫。</p>
-  </div>
-
-  <h2>Instagram 影片表現</h2>
-  <div class="card" style="padding:6px 18px;">
-    <table>
-      <tr><th>市場</th><th>劇名</th><th>剪輯</th><th>狀態</th><th>播放</th><th>觸及</th><th>儲存</th><th>互動率</th></tr>
-      <tr><td colspan="8" style="color:var(--dim);">暫無數據 — Instagram 待 VMOS 開號</td></tr>
-    </table>
-    <p class="note" style="margin:12px 0 6px;">Day 7 門檻（建議，待確認）：儲存率 ≥ 1% 且互動率 ≥ 3% 先放大。IG 最重儲存 + 分享，讚好權重低。數據來自 Instagram Insights，現時需手動填寫。</p>
-  </div>
-
-  <h2>Facebook 影片表現</h2>
-  <div class="card" style="padding:6px 18px;">
-    <table>
-      <tr><th>市場</th><th>劇名</th><th>剪輯</th><th>狀態</th><th>3 秒觀看</th><th>ThruPlay</th><th>觸及</th><th>互動率</th></tr>
-      <tr><td colspan="8" style="color:var(--dim);">暫無數據 — 首條 Reel 1/3–1/5，暖機 Day 1 進行中</td></tr>
-    </table>
-    <p class="note" style="margin:12px 0 6px;">Day 7 門檻（建議，待確認）：ThruPlay 率 ≥ 15% 且互動率 ≥ 3% 先放大。FB 觀看由 3 秒起計，ThruPlay（播完或播足 15 秒）先至係真完播。數據來自 Meta Business Suite，現時需手動填寫。</p>
-  </div>
-
   <h2>未來 7 日</h2>
   <div class="days">
     <div class="day"><b>01/01 五</b><span>暖機 Day 2 · 四線<br>BR 切換介面語言至葡語</span></div>
@@ -187,37 +80,12 @@
     <div class="day"><b>01/07 四</b><span>Ep 3 剪輯<br>日常發佈</span></div>
   </div>
 
-  <h2>公開頻道</h2>
+  <h2>平台總覽</h2>
   <div class="channels">
-    <details class="plat">
-      <summary><b>YouTube</b><div class="sub">4 個頻道 · 暖機中 Day 1/3 · 訂閱 0</div><div class="hint">點擊展開 ▸</div></summary>
-      <table>
-        <tr><th>市場</th><th>頻道</th><th>狀態</th></tr>
-        <tr><td>US · 英語</td><td><a class="code" href="https://www.youtube.com/@DramaReelsDailyUS">@DramaReelsDailyUS</a></td><td><span class="tag gold">暖機中</span></td></tr>
-        <tr><td>JP · 日本語</td><td><a class="code" href="https://www.youtube.com/@DramaReelsDailyJP">@DramaReelsDailyJP</a></td><td><span class="tag gold">暖機中</span></td></tr>
-        <tr><td>BR · 葡語</td><td><a class="code" href="https://www.youtube.com/@DramaReelsDailyBR">@DramaReelsDailyBR</a></td><td><span class="tag gold">暖機中</span></td></tr>
-        <tr><td>KR · 韓語</td><td><a class="code" href="https://www.youtube.com/@DramaReelsDailyKR">@DramaReelsDailyKR</a></td><td><span class="tag gold">暖機中</span></td></tr>
-      </table>
-    </details>
-    <details class="plat">
-      <summary><b>Facebook</b><div class="sub">4 個專頁 · 暖機 Day 1/7 · 粉絲 0</div><div class="hint">點擊展開 ▸</div></summary>
-      <table>
-        <tr><th>市場</th><th>專頁</th><th>粉絲</th><th>狀態</th></tr>
-        <tr><td>US · 英語</td><td><a class="code" href="https://www.facebook.com/profile.php?id=61598103758744">Drama Reels Daily</a></td><td>0</td><td><span class="tag gold">暖機 Day 1 / 7</span></td></tr>
-        <tr><td>JP · 日本語</td><td><a class="code" href="https://www.facebook.com/profile.php?id=61597927126290">ドラマリールズデイリー</a></td><td>0</td><td><span class="tag gold">暖機 Day 1 / 7</span></td></tr>
-        <tr><td>BR · 葡語</td><td><a class="code" href="https://www.facebook.com/profile.php?id=61598198434638">Drama Reels Daily Brasil</a></td><td>0</td><td><span class="tag gold">暖機 Day 1 / 7</span></td></tr>
-        <tr><td>KR · 韓語</td><td><a class="code" href="https://www.facebook.com/profile.php?id=61598456183236">드라마 릴스 데일리</a></td><td>0</td><td><span class="tag gold">暖機 Day 1 / 7</span></td></tr>
-      </table>
-      <p class="note">暖機計劃：今日介紹帖 → 1/1–1/2 每日一原生帖 → 1/3–1/5 首條 Reel（原生上傳，唔貼 YouTube 連結）→ Day 7 後放量。封面待四張語言 Banner（無字版）做好統一換上。</p>
-    </details>
-    <details class="plat">
-      <summary><b>TikTok</b><div class="sub">未開號 · 待 VMOS</div><div class="hint">點擊展開 ▸</div></summary>
-      <p class="note">未開號 — 待 VMOS + 靜態 IP，帳號未建立。首發待定。</p>
-    </details>
-    <details class="plat">
-      <summary><b>Instagram</b><div class="sub">未開號 · 待 VMOS</div><div class="hint">點擊展開 ▸</div></summary>
-      <p class="note">未開號 — 待 VMOS + 靜態 IP，帳號未建立。首發待定。</p>
-    </details>
+    <a class="ch" href="youtube.html"><small>YOUTUBE · 4 個頻道</small>YouTube<br><span style="color:var(--muted); font-size:13px;">暖機中 Day 1/3 · 剪輯 8 條 ready</span></a>
+    <a class="ch" href="facebook.html"><small>FACEBOOK · 4 個專頁</small>Facebook<br><span style="color:var(--muted); font-size:13px;">暖機 Day 1/7 · 粉絲 0</span></a>
+    <a class="ch" href="tiktok.html"><small>TIKTOK · 未開號</small>TikTok<br><span style="color:var(--muted); font-size:13px;">待 VMOS</span></a>
+    <a class="ch" href="instagram.html"><small>INSTAGRAM · 未開號</small>Instagram<br><span style="color:var(--muted); font-size:13px;">待 VMOS</span></a>
   </div>
 
   <h2>內部資料 · Internal</h2>
