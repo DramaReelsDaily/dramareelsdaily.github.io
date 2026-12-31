@@ -69,3 +69,22 @@
   .topnav a.active { color:var(--gold); border-color:var(--gold); }
   .steps { margin:0; padding-left:20px; line-height:2; font-size:14px; }
   .steps li::marker { color:var(--gold); }
+
+/* Language tabs (YouTube video performance, v2.4): horizontal row of 4
+   line-flag cards; click a card to show its full-width detail panel below.
+   Pure CSS tabs (radio + sibling selectors), no JS. */
+.langtabs input[type="radio"] { position:absolute; opacity:0; pointer-events:none; }
+.langrow { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin:4px 0 12px; }
+.langcard { display:block; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 10px; text-align:center; cursor:pointer; }
+.langcard svg { width:48px; height:32px; display:block; margin:0 auto 8px; }
+.langcard b { font-size:15px; display:block; }
+.langcard .sub { color:var(--muted); font-size:12px; margin-top:4px; line-height:1.5; }
+.langpanel { display:none; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:6px 18px; }
+.langpanel table { margin:6px 0; }
+#lang-us:checked ~ .langrow label[for="lang-us"],
+#lang-jp:checked ~ .langrow label[for="lang-jp"],
+#lang-br:checked ~ .langrow label[for="lang-br"],
+#lang-kr:checked ~ .langrow label[for="lang-kr"] { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) inset; }
+#lang-us:checked ~ #panel-us, #lang-jp:checked ~ #panel-jp,
+#lang-br:checked ~ #panel-br, #lang-kr:checked ~ #panel-kr { display:block; }
+@media (max-width:640px) { .langrow { grid-template-columns:repeat(2, 1fr); } }
