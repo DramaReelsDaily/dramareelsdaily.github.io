@@ -1,1 +1,14 @@
-IyBEcmFtYSBSZWVscyBEYWlseSDigJQgZHJhbWFyZWVsc2RhaWx5LmdpdGh1Yi5pbwoKUHVibGljIGxhbmRpbmcgcGFnZSBmb3IgdGhlIERyYW1hIFJlZWxzIERhaWx5IG92ZXJzZWFzIHNob3J0LWRyYW1hIHByb2plY3QuCgotIEZvdXIgWW91VHViZSBjaGFubmVsczogVVMgKEVuZ2xpc2gpLCBKYXBhbiAoSmFwYW5lc2UpLCBCcmF6aWwgKFBvcnR1Z3Vlc2UpLCBLb3JlYSAoS29yZWFuKQotIE5vIGludGVybmFsIG9wZXJhdGluZyBkYXRhLCBubyBwcm9tbyBjb2Rlcywgbm8gY29tbWlzc2lvbiBmaWd1cmVzIG9uIHRoaXMgc2l0ZQotIEJyYW5kOiBibGFjayAjMEYwRjBGLCBnb2xkICNENEFGMzcsIHdoaXRlCgojIyBDaGFubmVscwoKLSBVUzogaHR0cHM6Ly93d3cueW91dHViZS5jb20vQERyYW1hUmVlbHNEYWlseVVTCi0gSlA6IGh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL0BEcmFtYVJlZWxzRGFpbHlKUAotIEJSOiBodHRwczovL3d3dy55b3V0dWJlLmNvbS9ARHJhbWFSZWVsc0RhaWx5QlIKLSBLUjogaHR0cHM6Ly93d3cueW91dHViZS5jb20vQERyYW1hUmVlbHNEYWlseUtSCg==
+# Drama Reels Daily — dramareelsdaily.github.io
+
+Public landing page for the Drama Reels Daily overseas short-drama project.
+
+- Four YouTube channels: US (English), Japan (Japanese), Brazil (Portuguese), Korea (Korean)
+- No internal operating data, no promo codes, no commission figures on this site
+- Brand: black #0F0F0F, gold #D4AF37, white
+
+## Channels
+
+- US: https://www.youtube.com/@DramaReelsDailyUS
+- JP: https://www.youtube.com/@DramaReelsDailyJP
+- BR: https://www.youtube.com/@DramaReelsDailyBR
+- KR: https://www.youtube.com/@DramaReelsDailyKR
